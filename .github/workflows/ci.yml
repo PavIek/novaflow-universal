@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Go
+      uses: actions/setup-go@v4
+      with:
+        go-version: '1.25.1'
+        
+    - name: Setup Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        
+    - name: Build Go
+      run: go build ./cmd/controller
+      
+    - name: Build Rust
+      run: cargo build --release
+      
+    - name: Test Go
+      run: go test ./...
+      
+    - name: Test Rust
+      run: cargo test
+      
+    - name: Run Examples
+      run: |
+        cd examples/01-basic-usage
+        go build

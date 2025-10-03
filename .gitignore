@@ -1,0 +1,19 @@
+# Binaries
+/target/
+/bin/
+/novaflow
+/novaflow-engine
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Config
+config.local.yaml
+.env

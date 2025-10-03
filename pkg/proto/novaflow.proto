@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package novaflow;
+
+service NovaFlowService {
+    rpc SubmitJob(JobRequest) returns (JobResponse);
+    rpc GetJobStatus(JobStatusRequest) returns (JobStatusResponse);
+    rpc SendEvent(EventRequest) returns (EventResponse);
+    rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message JobRequest {
+    string name = 1;
+    string pipeline_config = 2;
+    map<string, string> parameters = 3;
+}
+
+message JobResponse {
+    string job_id = 1;
+    string status = 2;
+}
+
+message JobStatusRequest {
+
+}
+
+message JobStatusResponse {
+    
+}
+
+message EventRequest {
+    string stream = 1;
+    bytes data = 2;
+    map<string, string> metadata = 3;
+}
+
+message EventResponse {
+    string event_id = 1;
+    string processed_at = 2;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+    bool healthy = 1;
+    string status = 2;
+}
